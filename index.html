@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Colorful Animated Calculator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #00f2fe 100%);
+            background-size: 400% 400%;
+            animation: gradientMove 20s ease infinite;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            25% { background-position: 50% 100%; }
+            50% { background-position: 100% 50%; }
+            75% { background-position: 50% 0%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .calculator {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 30px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5),
+                        0 0 40px rgba(118, 75, 162, 0.4);
+            display: grid;
+            grid-template-columns: repeat(4, 85px);
+            grid-gap: 15px;
+            animation: fadeIn 1s ease, floatIn 1.2s ease, rotate3d 1s ease;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes floatIn {
+            from { transform: translateY(50px) scale(0.8); }
+            to { transform: translateY(0) scale(1); }
+        }
+
+        @keyframes rotate3d {
+            from { transform: perspective(1000px) rotateX(20deg); }
+            to { transform: perspective(1000px) rotateX(0deg); }
+        }
+
+        .display {
+            grid-column: 1 / -1;
+            background: linear-gradient(145deg, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.4));
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 20px;
+            text-align: right;
+            min-height: 120px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            word-wrap: break-word;
+            word-break: break-all;
+            box-shadow: inset 0 4px 15px rgba(0, 0, 0, 0.5),
+                        0 0 20px rgba(102, 126, 234, 0.3);
+            animation: slideDown 0.8s ease;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .previous-operand {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 1.3rem;
+            min-height: 1.5rem;
+            animation: fadeText 0.4s ease;
+        }
+
+        .current-operand {
+            color: #fff;
+            font-size: 2.5rem;
+            font-weight: bold;
+            text-shadow: 0 0 20px rgba(102, 126, 234, 0.8),
+                         0 0 40px rgba(118, 75, 162, 0.6);
+            animation: fadeText 0.4s ease, glow 2s ease-in-out infinite;
+        }
+
+        @keyframes fadeText {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                text-shadow: 0 0 20px rgba(102, 126, 234, 0.8),
+                             0 0 40px rgba(118, 75, 162, 0.6);
+            }
+            50% {
+                text-shadow: 0 0 30px rgba(102, 126, 234, 1),
+                             0 0 60px rgba(118, 75, 162, 0.9),
+                             0 0 80px rgba(240, 147, 251, 0.7);
+            }
+        }
+
+        button {
+            border: none;
+            border-radius: 18px;
+            font-size: 1.6rem;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            color: #fff;
+            font-weight: 600;
+            height: 70px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+            animation: buttonAppear 0.6s ease backwards;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes buttonAppear {
+            from {
+                transform: scale(0) rotate(180deg);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1) rotate(0deg);
+                opacity: 1;
+            }
+        }
+
+        button:nth-child(3) { animation-delay: 0.1s; }
+        button:nth-child(4) { animation-delay: 0.15s; }
+        button:nth-child(5) { animation-delay: 0.2s; }
+        button:nth-child(6) { animation-delay: 0.25s; }
+        button:nth-child(7) { animation-delay: 0.3s; }
+        button:nth-child(8) { animation-delay: 0.35s; }
+        button:nth-child(9) { animation-delay: 0.4s; }
+        button:nth-child(10) { animation-delay: 0.45s; }
+        button:nth-child(11) { animation-delay: 0.5s; }
+        button:nth-child(12) { animation-delay: 0.55s; }
+        button:nth-child(13) { animation-delay: 0.6s; }
+        button:nth-child(14) { animation-delay: 0.65s; }
+        button:nth-child(15) { animation-delay: 0.7s; }
+        button:nth-child(16) { animation-delay: 0.75s; }
+        button:nth-child(17) { animation-delay: 0.8s; }
+        button:nth-child(18) { animation-delay: 0.85s; }
+
+        button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            transform: translate(-50%, -50%);
+            transition: width 0.8s, height 0.8s;
+        }
+
+        button:active::before {
+            width: 400px;
+            height: 400px;
+        }
+
+        button::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transform: rotate(45deg);
+            animation: shine 3s ease infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        button:active {
+            transform: translateY(0) scale(0.95);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
+        }
+
+        .number {
+            background: linear-gradient(145deg, #667eea, #764ba2);
+            animation: buttonAppear 0.6s ease backwards, colorShift 4s ease infinite;
+        }
+
+        @keyframes colorShift {
+            0%, 100% {
+                background: linear-gradient(145deg, #667eea, #764ba2);
+            }
+            33% {
+                background: linear-gradient(145deg, #f093fb, #f5576c);
+            }
+            66% {
+                background: linear-gradient(145deg, #4facfe, #00f2fe);
+            }
+        }
+
+        .operator {
+            background: linear-gradient(145deg, #ff6b6b, #ee5a6f);
+            animation: buttonAppear 0.6s ease backwards, operatorGlow 3s ease infinite;
+        }
+
+        @keyframes operatorGlow {
+            0%, 100% {
+                background: linear-gradient(145deg, #ff6b6b, #ee5a6f);
+                box-shadow: 0 8px 20px rgba(255, 107, 107, 0.4);
+            }
+            50% {
+                background: linear-gradient(145deg, #ff8787, #ff6b9d);
+                box-shadow: 0 8px 30px rgba(255, 107, 107, 0.7);
+            }
+        }
+
+        #clear {
+            background: linear-gradient(145deg, #feca57, #ff9ff3);
+            animation: buttonAppear 0.6s ease backwards, rainbowShift 5s ease infinite;
+        }
+
+        @keyframes rainbowShift {
+            0% { background: linear-gradient(145deg, #feca57, #ff9ff3); }
+            20% { background: linear-gradient(145deg, #ff6b6b, #feca57); }
+            40% { background: linear-gradient(145deg, #48dbfb, #0abde3); }
+            60% { background: linear-gradient(145deg, #1dd1a1, #10ac84); }
+            80% { background: linear-gradient(145deg, #ee5a6f, #c23616); }
+            100% { background: linear-gradient(145deg, #feca57, #ff9ff3); }
+        }
+
+        #delete {
+            background: linear-gradient(145deg, #ff9ff3, #feca57);
+            animation: buttonAppear 0.6s ease backwards, rainbowShift 5s ease infinite;
+            animation-delay: 0.15s, 0.15s;
+        }
+
+        .equals {
+            background: linear-gradient(145deg, #1dd1a1, #10ac84);
+            animation: buttonAppear 0.6s ease backwards, 
+                       equalsGlow 2s ease-in-out infinite,
+                       rotate360 4s linear infinite;
+            animation-delay: 0.9s, 1s, 1s;
+        }
+
+        @keyframes equalsGlow {
+            0%, 100% {
+                background: linear-gradient(145deg, #1dd1a1, #10ac84);
+                box-shadow: 0 8px 20px rgba(29, 209, 161, 0.4);
+            }
+            50% {
+                background: linear-gradient(145deg, #2ecc71, #27ae60);
+                box-shadow: 0 8px 40px rgba(29, 209, 161, 0.8),
+                            0 0 60px rgba(46, 204, 113, 0.6);
+            }
+        }
+
+        @keyframes rotate360 {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+
+        .span-two {
+            grid-column: span 2;
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator">
+        <div class="display">
+            <div class="previous-operand" id="previousOperand"></div>
+            <div class="current-operand" id="currentOperand">0</div>
+        </div>
+        <button class="span-two" id="clear">AC</button>
+        <button id="delete">DEL</button>
+        <button class="operator" data-operator="/">÷</button>
+        <button class="number" data-number="7">7</button>
+        <button class="number" data-number="8">8</button>
+        <button class="number" data-number="9">9</button>
+        <button class="operator" data-operator="*">×</button>
+        <button class="number" data-number="4">4</button>
+        <button class="number" data-number="5">5</button>
+        <button class="number" data-number="6">6</button>
+        <button class="operator" data-operator="-">−</button>
+        <button class="number" data-number="1">1</button>
+        <button class="number" data-number="2">2</button>
+        <button class="number" data-number="3">3</button>
+        <button class="operator" data-operator="+">+</button>
+        <button class="number" data-number="0">0</button>
+        <button class="number" data-number=".">.</button>
+        <button class="span-two equals" id="equals">=</button>
+    </div>
+
+    <script>
+        // Get all the elements
+        const numberButtons = document.querySelectorAll('[data-number]');
+        const operatorButtons = document.querySelectorAll('[data-operator]');
+        const equalsButton = document.getElementById('equals');
+        const deleteButton = document.getElementById('delete');
+        const clearButton = document.getElementById('clear');
+        const previousOperandElement = document.getElementById('previousOperand');
+        const currentOperandElement = document.getElementById('currentOperand');
+
+        // Calculator state
+        let currentOperand = '0';
+        let previousOperand = '';
+        let operation = null;
+
+        // Update display with animation
+        function updateDisplay() {
+            currentOperandElement.style.animation = 'none';
+            setTimeout(() => {
+                currentOperandElement.style.animation = 'fadeText 0.4s ease, glow 2s ease-in-out infinite';
+            }, 10);
+            
+            currentOperandElement.textContent = currentOperand;
+            if (operation != null) {
+                previousOperandElement.textContent = `${previousOperand} ${operation}`;
+            } else {
+                previousOperandElement.textContent = '';
+            }
+        }
+
+        // Clear all
+        function clear() {
+            currentOperand = '0';
+            previousOperand = '';
+            operation = null;
+            updateDisplay();
+        }
+
+        // Delete last digit
+        function deleteDigit() {
+            if (currentOperand.length === 1) {
+                currentOperand = '0';
+            } else {
+                currentOperand = currentOperand.slice(0, -1);
+            }
+            updateDisplay();
+        }
+
+        // Append number
+        function appendNumber(number) {
+            if (number === '.' && currentOperand.includes('.')) return;
+            if (currentOperand === '0' && number !== '.') {
+                currentOperand = number;
+            } else {
+                currentOperand += number;
+            }
+            updateDisplay();
+        }
+
+        // Choose operation
+        function chooseOperation(op) {
+            if (currentOperand === '') return;
+            if (previousOperand !== '') {
+                calculate();
+            }
+            operation = op;
+            previousOperand = currentOperand;
+            currentOperand = '0';
+            updateDisplay();
+        }
+
+        // Calculate result
+        function calculate() {
+            let computation;
+            const prev = parseFloat(previousOperand);
+            const current = parseFloat(currentOperand);
+            
+            if (isNaN(prev) || isNaN(current)) return;
+            
+            switch (operation) {
+                case '+':
+                    computation = prev + current;
+                    break;
+                case '-':
+                    computation = prev - current;
+                    break;
+                case '*':
+                    computation = prev * current;
+                    break;
+                case '/':
+                    if (current === 0) {
+                        alert('Cannot divide by zero!');
+                        clear();
+                        return;
+                    }
+                    computation = prev / current;
+                    break;
+                default:
+                    return;
+            }
+            
+            currentOperand = computation.toString();
+            operation = null;
+            previousOperand = '';
+            updateDisplay();
+        }
+
+        // Event listeners
+        numberButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                appendNumber(button.dataset.number);
+            });
+        });
+
+        operatorButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                chooseOperation(button.dataset.operator);
+            });
+        });
+
+        equalsButton.addEventListener('click', calculate);
+        deleteButton.addEventListener('click', deleteDigit);
+        clearButton.addEventListener('click', clear);
+
+        // Keyboard support
+        document.addEventListener('keydown', (e) => {
+            if (e.key >= '0' && e.key <= '9' || e.key === '.') {
+                appendNumber(e.key);
+            }
+            if (e.key === '+' || e.key === '-' || e.key === '*' || e.key === '/') {
+                chooseOperation(e.key);
+            }
+            if (e.key === 'Enter' || e.key === '=') {
+                calculate();
+            }
+            if (e.key === 'Backspace') {
+                deleteDigit();
+            }
+            if (e.key === 'Escape') {
+                clear();
+            }
+        });
+
+        // Initialize display
+        updateDisplay();
+    </script>
+</body>
+</html>
